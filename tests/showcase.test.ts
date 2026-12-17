@@ -26,3 +26,23 @@ test('showcase rejects invalid dates/capacity and checks deadlines at submission
  const store=createShowcaseStore(()=>now);assert.throws(()=>store.call('organizer','create',{...input(),capacity:0}),/名额/);assert.throws(()=>store.call('organizer','create',{...input(),starts_at:'bad'}),/时间/);
  const {id}=store.call('organizer','create',input());now+=86400000*2+1;assert.throws(()=>store.call('student','register',{id}),/截止/);
 });
+
+test('the guided check-in updates the student view and resets in a fresh demo', () => {
+  const clock = () => Date.UTC(2026, 10, 8, 4);
+  const demo = createShowcaseStore(clock);
+  const activity = demo.call('student', 'list').find(a => a.registered);
+  assert.ok(activity);
+  const {id} = activity;
+  const roster = () => demo.call('organizer', 'attendees', {id});
+  const initial = roster();
+  assert.equal(initial.length, 2);
+  assert.deepEqual(initial.filter(r => !r.checked_in_at).map(r => r.user_id), ['student']);
+
+  demo.call('organizer', 'checkin', {id, user: 'student'});
+  assert.equal(roster().filter(r => r.checked_in_at).length, 2);
+  const updated = demo.call('student', 'list').find(a => a.id === id);
+  assert.equal(updated?.checked_in_at, new Date(clock()).toISOString());
+
+  const restarted = createShowcaseStore(clock);
+  assert.deepEqual(restarted.call('organizer', 'attendees', {id}), initial);
+});

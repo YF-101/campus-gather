@@ -2,13 +2,17 @@
 
 一个校园活动报名与签到的全栈项目实践：学生发现和报名活动，组织者发布活动、管理名单并核验到场。重点展示角色权限、名额竞争和事务一致性。
 
-[免登录在线演示](https://our-little-space-d9evhay4626495b-1526450049.tcloudbaseapp.com/campus/demo/) · [三分钟体验](docs/SHOWCASE.md) · [架构说明](docs/ARCHITECTURE.md) · [验证与限制](docs/TESTING.md)
+[English quick start](README.en.md) · [免登录在线演示](https://our-little-space-d9evhay4626495b-1526450049.tcloudbaseapp.com/campus/demo/) · [三分钟体验](docs/SHOWCASE.md) · [架构说明](docs/ARCHITECTURE.md) · [验证与限制](docs/TESTING.md)
 
 ![公开演示：活动大厅，全部为虚构数据](docs/screenshots/showcase-online-home.png)
 
 [手机布局](docs/screenshots/showcase-mobile.png) · [组织者名单演示](docs/screenshots/showcase-online-roster.png)
 
 ## 先体验，再看实现
+
+**三分钟任务**　切换到「许老师」，打开「把想法，写成第一个网页」的报名名单，帮林同学签到。已签到人数应该从 1 变为 2。[查看完整步骤](docs/SHOWCASE.md) · [反馈体验问题](https://github.com/YF-101/campus-gather/issues/new?template=demo-feedback.md)
+
+这里的代码对应本页下方标明的版本。在线演示的导航可能更新得更快，候选版本的测试进度见 [PR #1](https://github.com/YF-101/campus-gather/pull/1)。
 
 在线演示无需账号。右上角切换模拟学生和组织者，体验报名、取消、发布、名单筛选、签到及 CSV 导出；刷新恢复四场初始活动。数据只在当前页面内存中，不与真实云端账号或数据库互通。
 
